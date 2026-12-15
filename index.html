@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fahim bin Mohd Azman — Portfolio</title>
+  <meta name="description" content="Computer Science (Data Engineering) Student at UTM Johor Bahru" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. THEME COLORS & DESIGN TOKENS
+       Tip: Change --accent if you want a different highlight color!
+       ========================================================= */
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #16161a;
+      --surface-elevated: #18181c;
+      --border: #27272a;
+      --border-hover: #3f3f46;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #10b981;       /* Emerald green highlight */
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.07), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.04), transparent 35%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Blinking Terminal Cursors */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-underscore {
+      display: inline-block;
+      color: var(--accent);
+      animation: blink 1.1s steps(1) infinite;
+    }
+    .cursor-block {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 4px;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    /* =========================================================
+       2. STICKY TOP NAVIGATION BAR
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-prompt {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .util-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .util-btn.recruiter-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .util-btn.recruiter-active .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .kbd-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       RECRUITER MODE BANNER
+       ========================================================= */
+    .recruiter-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(34, 211, 238, 0.05));
+      border: 1px solid var(--accent-border);
+      animation: fadeSlideDown 240ms ease-out;
+    }
+
+    body.recruiter-mode .recruiter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .recruiter-banner-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .recruiter-banner-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .recruiter-banner-meta {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .recruiter-banner-meta span {
+      color: var(--text-secondary);
+    }
+
+    body.recruiter-mode .recruiter-hide {
+      display: none !important;
+    }
+
+    body.recruiter-mode .impact-card {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.15), 0 10px 30px -15px rgba(16, 185, 129, 0.25);
+    }
+
+    /* =========================================================
+       MAIN LAYOUT & SECTION HEADERS
+       ========================================================= */
+    main {
+      padding: 36px 0 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '//';
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    /* =========================================================
+       3. HERO / PROFILE BENTO SECTION
+       ========================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 315px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    body.recruiter-mode .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 104px;
+      height: 104px;
+    }
+
+    .avatar-frame {
+      width: 104px;
+      height: 104px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-hover);
+      background: linear-gradient(145deg, #18181b, #09090b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .gpa-badge {
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-heading h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .profile-subtitle {
+      margin-top: 6px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    .profile-bio {
+      margin-top: 8px;
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+      max-width: 58ch;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    /* Mini MP3 / Music Player Card */
+    .music-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .music-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: height 150ms ease;
+    }
+
+    .music-card.playing .eq-bar {
+      background: var(--accent);
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+    .music-card.playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .music-card.playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .music-card.playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
+
+    .music-track-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .album-art {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e293b, #09090b);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .album-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      background: var(--accent);
+      color: #022c22;
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform 120ms ease;
+    }
+
+    .scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       4. EDUCATION & CURRENTLY DOING SECTIONS
+       ========================================================= */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .edu-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .edu-card.current {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--surface));
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .edu-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .edu-institution {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .edu-program {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .edu-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    /* Currently Doing Grid */
+    .now-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .now-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .now-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .now-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .now-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .now-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .now-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       5. PROJECTS SECTION (With Picture Slots)
+       ========================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .project-banner {
+      height: 156px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0d0d10;
+    }
+
+    .project-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms ease;
+    }
+
+    .project-card:hover .project-banner img {
+      transform: scale(1.03);
+    }
+
+    .project-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .project-fallback span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-sm {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .project-link {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .project-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* =========================================================
+       6. INTERACTIVE BUILD TIMELINE & IMPACT SNAPSHOT
+       ========================================================= */
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .impact-card {
+      padding: 24px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .impact-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .impact-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .impact-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .impact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .impact-pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .impact-pill::before {
+      content: '✓';
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .next-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .next-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .next-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .next-list li {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .next-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .timeline-rail {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .milestone-item {
+      position: relative;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .milestone-item.dimmed {
+      opacity: 0.42;
+    }
+
+    .milestone-item.highlighted {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+    }
+
+    .milestone-dot {
+      position: absolute;
+      left: -25px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .milestone-item.highlighted .milestone-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    }
+
+    .milestone-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .milestone-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .milestone-project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .milestone-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .milestone-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       7. HOBBIES SECTION (With Picture Slots)
+       ========================================================= */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .hobby-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hobby-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .hobby-art {
+      height: 160px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d10;
+      overflow: hidden;
+    }
+
+    .hobby-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms ease;
+    }
+
+    .hobby-card:hover .hobby-art img {
+      transform: scale(1.03);
+    }
+
+    .hobby-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .hobby-body {
+      padding: 16px 18px;
+    }
+
+    .hobby-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .hobby-caption {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       8. SOCIAL LINKS & TERMINAL RESUME FOOTER
+       ========================================================= */
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .terminal-card {
+      overflow: hidden;
+    }
+
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #16161a;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #eab308; }
+    .dot-green { background: #22c55e; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .terminal-cmd {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .terminal-cmd .prompt-sign {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .terminal-helper {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .terminal-log {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      display: none;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .terminal-log.visible {
+      display: block;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #022c22;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .primary-btn:hover {
+      background: #34d399;
+      transform: translateY(-1px);
+    }
+
+    .site-copyright {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       9. COMMAND PALETTE MODAL (Ctrl/Cmd + K)
+       ========================================================= */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 24px;
+    }
+
+    .cmd-backdrop.open {
+      display: flex;
+    }
+
+    .cmd-dialog {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      animation: fadeSlideDown 150ms ease-out;
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmd-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+
+    .cmd-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      text-align: left;
+      width: 100%;
+      transition: background 100ms ease, color 100ms ease;
+    }
+
+    .cmd-item.selected,
+    .cmd-item:hover {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .cmd-item.selected {
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .cmd-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-item-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 200ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .edu-grid,
+      .projects-grid,
+      .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .impact-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .edu-grid,
+      .now-grid,
+      .projects-grid,
+      .hobbies-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .recruiter-label-text {
+        display: none;
+      }
+      .util-btn {
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       TOP UTILITY HEADER BAR
+       ========================================================= -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="Go to top">
+        <span class="brand-prompt">&gt;_</span>
+        <span id="brand-text">fahim.dev</span><span class="cursor-underscore">_</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#education">Education</a>
+        <a href="#now">Currently Doing</a>
+        <a href="#projects">Projects</a>
+        <a href="#hobbies" class="recruiter-hide">Hobbies</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="recruiter-toggle" class="util-btn" type="button" aria-pressed="false">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="recruiter-label-text">Recruiter Mode:</span>
+          <strong id="recruiter-state" class="mono">Off</strong>
+        </button>
+
+        <button id="cmd-trigger" class="util-btn" type="button" aria-label="Open Command Palette">
+          <span>Commands</span>
+          <kbd class="kbd-badge" id="kbd-shortcut">Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Recruiter Mode Summary Banner -->
+    <aside class="recruiter-banner" aria-label="Recruiter Summary">
+      <div class="recruiter-banner-info">
+        <span class="recruiter-banner-label">Recruiter Mode Active • Distraction-Free View</span>
+        <div class="recruiter-banner-meta">
+          <strong id="recruiter-name">Muhammad Fahim bin Mohd Azman</strong> •
+          <span id="recruiter-role">CS (Data Engineering) @ UTM Johor Bahru</span> •
+          <span id="recruiter-gpa">SPM 7A 2B</span> •
+          <span id="recruiter-stack">Python, SQL, C++, Pandas, Git</span>
+        </div>
+      </div>
+      <button type="button" class="primary-btn" onclick="triggerResumeDownload()">
+        <span>↓ Quick Resume</span>
+      </button>
+    </aside>
+  </div>
+
+  <main class="container">
+
+    <!-- =========================================================
+         HERO / PROFILE SECTION + MP3 PLAYER
+         ========================================================= -->
+    <section id="hero" class="hero-grid" aria-label="Profile Introduction">
+      <!-- Profile Card -->
+      <div class="card profile-card">
+        <div class="profile-top">
+          <!-- Profile Picture Container (Configured via PORTFOLIO_CONFIG.avatarImage) -->
+          <div class="avatar-wrap">
+            <div id="avatar-frame" class="avatar-frame"></div>
+            <span id="hero-badge" class="gpa-badge">UTM JB</span>
+          </div>
+
+          <div class="profile-heading">
+            <h1><span id="hero-name">Muhammad Fahim bin Mohd Azman</span><span class="cursor-underscore">_</span></h1>
+            <p id="hero-subtitle" class="profile-subtitle">B.Sc. Computer Science (Data Engineering) • UTM Johor Bahru</p>
+            <p id="hero-bio" class="profile-bio"></p>
+          </div>
+        </div>
+
+        <!-- Tech Stack Badges -->
+        <div id="tech-stack" class="stack-list" aria-label="Tech Stack"></div>
+      </div>
+
+      <!-- Mini MP3 / Music Player Card -->
+      <div id="music-card" class="card music-card recruiter-hide" aria-label="Mini Music Player">
+        <div class="music-header">
+          <span>🎵 Listening to</span>
+          <div class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </div>
+        </div>
+
+        <div class="music-track-row">
+          <div id="album-art" class="album-art" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <div class="track-meta">
+            <div id="track-title" class="track-title">Für Elise</div>
+            <div id="track-artist" class="track-artist">Beethoven</div>
+          </div>
+          <button id="play-pause-btn" class="play-btn" type="button" aria-label="Play or Pause Music">
+            <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input id="music-scrubber" class="scrubber" type="range" min="0" max="24" step="0.1" value="0" aria-label="Track progress" />
+          <div class="time-row">
+            <span id="time-elapsed">0:00</span>
+            <span id="time-total">0:24</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDUCATION JOURNEY SECTION
+         ========================================================= -->
+    <section id="education" aria-labelledby="education-heading">
+      <div class="section-header">
+        <h2 id="education-heading" class="section-title">Education Journey</h2>
+        <span class="section-subtitle">2024 → Present</span>
+      </div>
+      <div id="education-grid" class="edu-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         CURRENTLY DOING SECTION
+         ========================================================= -->
+    <section id="now" aria-labelledby="now-heading">
+      <div class="section-header">
+        <h2 id="now-heading" class="section-title">Currently Doing</h2>
+        <span class="section-subtitle">Johor Bahru, MY</span>
+      </div>
+      <div id="now-grid" class="now-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION
+         ========================================================= -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">Projects</h2>
+        <span class="section-subtitle">Click to inspect</span>
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE BUILD TIMELINE SECTION
+         ========================================================= -->
+    <section id="timeline" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <h2 id="timeline-heading" class="section-title">Build Timeline</h2>
+      </div>
+
+      <div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Select project timeline"></div>
+      <div id="impact-snapshot" class="card impact-card" aria-live="polite"></div>
+      <div id="timeline-rail" class="timeline-rail"></div>
+    </section>
+
+    <!-- =========================================================
+         HOBBIES SECTION (Hidden in Recruiter Mode)
+         ========================================================= -->
+    <section id="hobbies" class="recruiter-hide" aria-labelledby="hobbies-heading">
+      <div class="section-header">
+        <h2 id="hobbies-heading" class="section-title">Hobbies & Interests</h2>
+        <span class="section-subtitle">Off the clock</span>
+      </div>
+      <div id="hobbies-grid" class="hobbies-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         SOCIAL LINKS & TERMINAL RESUME FOOTER
+         ========================================================= -->
+    <footer id="contact" class="footer-section">
+      <div class="social-row">
+        <a id="social-github" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a id="social-linkedin" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a id="social-telegram" href="https://t.me/yourusername" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <button id="social-email-btn" type="button" class="social-btn" onclick="copyEmail()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+          <span>Email</span>
+          <span class="kbd-badge">Copy</span>
+        </button>
+      </div>
+
+      <!-- Terminal Resume Download Card -->
+      <div class="card terminal-card">
+        <div class="terminal-topbar">
+          <div class="window-dots" aria-hidden="true">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+          </div>
+          <span class="terminal-title">bash — resume</span>
+          <div style="width:42px;"></div>
+        </div>
+
+        <div class="terminal-body">
+          <div>
+            <div class="terminal-cmd">
+              <span class="prompt-sign">$</span>./download_resume.sh<span class="cursor-block"></span>
+            </div>
+            <p class="terminal-helper">Click to download my CV / resume.</p>
+          </div>
+
+          <button type="button" class="primary-btn" onclick="triggerResumeDownload()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download Resume</span>
+          </button>
+
+          <div id="terminal-log" class="terminal-log" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="site-copyright">
+        &copy; <span id="year"></span> <span id="footer-name">Muhammad Fahim bin Mohd Azman</span> • Built with HTML, CSS &amp; JS
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE COMMAND PALETTE MODAL (Ctrl/Cmd + K)
+       ========================================================= -->
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command or jump to a section..." autocomplete="off" />
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+      <div class="cmd-footer">
+        Ctrl/Cmd + K to open • ↑ ↓ to navigate • Enter to run • Esc to close
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       EASY CUSTOMIZATION CONFIG — EDIT EVERYTHING HERE!
+       ========================================================= -->
+  <script>
+    const PORTFOLIO_CONFIG = {
+      /* 1. BASIC PROFILE & LINKS */
+      brandText: 'fahim.dev',
+      name: 'Muhammad Fahim bin Mohd Azman',
+      subtitle: 'B.Sc. Computer Science (Data Engineering) • UTM Johor Bahru',
+      bio: 'From Life Sciences at UiTM Dengkil to Data Engineering at UTM Johor Bahru. Passionate about turning raw data into clear insights, building practical software, and continuously learning.',
+      badgeText: 'UTM JB • CS (DE)',
+      recruiterHighlight: 'SPM 7A 2B',
+
+      /* Put your photo in the same folder (or an images/ folder) and update this path */
+      avatarImage: 'images/profile.jpg',
+
+      email: 'fahim.azman@example.com',
+      githubUrl: 'https://github.com/yourusername',
+      linkedinUrl: 'https://linkedin.com/in/yourusername',
+      telegramUrl: 'https://t.me/yourusername',
+      resumePath: 'resume.pdf',
+
+      /* 2. SKILLS / TECH STACK PILLS */
+      techStack: [
+        'Python',
+        'SQL',
+        'C++',
+        'Pandas',
+        'Data Visualization',
+        'HTML & CSS',
+        'JavaScript',
+        'Git & GitHub'
+      ],
+
+      /* 3. MP3 / MUSIC PLAYER SETTINGS
+         - Put an .mp3 file in your folder and set mp3File: 'music/lofi.mp3'
+         - If mp3File is left empty '' (or not found yet), the built-in piano synth plays automatically! */
+      music: {
+        title: 'Für Elise (Study Mix)',
+        artist: 'Beethoven',
+        coverImage: '',      // Optional: e.g. 'images/album.jpg'
+        mp3File: ''          // Optional: e.g. 'music/mysong.mp3'
+      },
+
+      /* 4. EDUCATION JOURNEY */
+      education: [
+        {
+          year: '2026 – Present',
+          badge: 'Current',
+          isCurrent: true,
+          institution: 'Universiti Teknologi Malaysia (UTM)',
+          program: 'Bachelor of Computer Science (Data Engineering)',
+          note: 'Johor Bahru, Johor • Focusing on programming, databases, statistics, and data systems.'
+        },
+        {
+          year: '2025',
+          badge: 'Foundation',
+          isCurrent: false,
+          institution: 'UiTM Dengkil',
+          program: 'Foundation in Life Sciences (Asasi Sains Hayat)',
+          note: 'Built strong analytical thinking, scientific problem-solving, and quantitative foundations.'
+        },
+        {
+          year: '2024',
+          badge: '7A 2B',
+          isCurrent: false,
+          institution: 'SMK Jalan 4',
+          program: 'Sijil Pelajaran Malaysia (SPM)',
+          note: 'Graduated with 7A and 2B across science and mathematics subjects.'
+        }
+      ],
+
+      /* 5. THINGS I AM CURRENTLY DOING */
+      currentlyDoing: [
+        {
+          tag: 'Academics @ UTM',
+          title: 'Computer Science (Data Engineering) Coursework',
+          description: 'Mastering structured programming, discrete structures, and database fundamentals at UTM Johor Bahru.'
+        },
+        {
+          tag: 'Skill Building',
+          title: 'Python & SQL for Data Analysis',
+          description: 'Practicing data cleaning, exploratory data analysis (EDA), and writing clean SQL queries on real datasets.'
+        },
+        {
+          tag: 'Building',
+          title: 'Personal Portfolio & Starter Data Projects',
+          description: 'Documenting my learning journey on GitHub and building interactive dashboards and CLI utilities.'
+        },
+        {
+          tag: 'Campus Life',
+          title: 'Hackathons & Tech Communities',
+          description: 'Exploring student developer clubs, coding workshops, and data science challenges around Johor Bahru.'
+        }
+      ],
+
+      /* 6. PROJECTS (Add your project screenshots in image: 'images/...') */
+      projects: [
+        {
+          id: 'project-1',
+          name: 'Student Grade & GPA Analyzer',
+          description: 'A Python & Pandas tool that analyzes semester marks, visualizes grade distributions, and forecasts CGPA targets.',
+          image: 'images/project1.jpg', // Replace with your screenshot path
+          tags: ['Python', 'Pandas', 'Matplotlib'],
+          githubUrl: 'https://github.com/yourusername/gpa-analyzer',
+          impact: {
+            summary: 'Automated semester grade tracking and visual performance breakdowns for university coursework.',
+            highlights: ['CSV/Excel import', 'Automated CGPA projection', 'Clean visual charts'],
+            nextSteps: [
+              'Add an interactive Streamlit web dashboard',
+              'Support UTM credit-hour weighting presets',
+              'Export summary reports to PDF'
+            ]
+          },
+          milestones: [
+            { title: 'Core Calculator', date: '2026', desc: 'Built CLI logic to compute GPA and cumulative averages from CSV sheets.' },
+            { title: 'Chart Integration', date: '2026', desc: 'Added subject-by-subject trend plots using Matplotlib.' }
+          ]
+        },
+        {
+          id: 'project-2',
+          name: 'Malaysia Public Data Explorer',
+          description: 'Exploratory data analysis notebook investigating open Malaysian demographic and education datasets.',
+          image: 'images/project2.jpg', // Replace with your screenshot path
+          tags: ['Python', 'SQL', 'Jupyter'],
+          githubUrl: 'https://github.com/yourusername/my-data-explorer',
+          impact: {
+            summary: 'Cleaned multi-year open datasets and uncovered regional trends through structured SQL queries and visual storytelling.',
+            highlights: ['Data cleaning pipeline', 'SQL aggregation queries', 'Reproducible notebooks'],
+            nextSteps: [
+              'Connect live API endpoints from data.gov.my',
+              'Build interactive map filters by state',
+              'Publish findings as a web article'
+            ]
+          },
+          milestones: [
+            { title: 'Data Wrangling', date: '2026', desc: 'Handled missing values and standardized state-level schema formats.' },
+            { title: 'Insight Dashboard', date: '2026', desc: 'Created comparative charts highlighting multi-year trends.' }
+          ]
+        },
+        {
+          id: 'project-3',
+          name: 'Personal Terminal Portfolio',
+          description: 'A fast, zero-dependency portfolio website with Recruiter Mode, Command Palette, and an embedded audio player.',
+          image: 'images/project3.jpg', // Replace with your screenshot path
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          githubUrl: 'https://github.com/yourusername/portfolio',
+          impact: {
+            summary: 'Designed a single-file, responsive developer portfolio tailored for both recruiters and fellow students.',
+            highlights: ['Recruiter Mode toggle', 'Ctrl+K Command Palette', 'Zero external frameworks'],
+            nextSteps: [
+              'Add a blog/notes section for Data Engineering study notes',
+              'Connect a contact form backend',
+              'Add dark/light theme switcher'
+            ]
+          },
+          milestones: [
+            { title: 'Initial Launch', date: '2026', desc: 'Customized layout with education timeline, projects, and MP3 player.' },
+            { title: 'Interactive Polish', date: '2026', desc: 'Added keyboard shortcuts and image fallback handling.' }
+          ]
+        }
+      ],
+
+      /* 7. HOBBIES & INTERESTS (Add your photos in image: 'images/...') */
+      hobbies: [
+        {
+          title: 'Data & Tech Tinkering',
+          caption: 'Exploring new Python libraries, Linux setups, and automating everyday tasks.',
+          image: 'images/hobby1.jpg'
+        },
+        {
+          title: 'Sports & Fitness',
+          caption: 'Staying active with evening runs, futsal, and weekend outdoor games around campus.',
+          image: 'images/hobby2.jpg'
+        },
+        {
+          title: 'Photography & Exploration',
+          caption: 'Capturing campus architecture, sunsets, and weekend trips around Johor Bahru.',
+          image: 'images/hobby3.jpg'
+        }
+      ]
+    };
+
+    /* =========================================================
+       APPLICATION ENGINE (No need to edit below unless desired)
+       ========================================================= */
+    let activeProjectId = PORTFOLIO_CONFIG.projects[0]?.id || '';
+    let isRecruiterMode = false;
+    let toastTimer = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateProfile();
+      renderEducation();
+      renderCurrentlyDoing();
+      renderProjects();
+      renderTimelineTabs();
+      renderImpactSnapshot();
+      renderTimelineRail();
+      renderHobbies();
+      initRecruiterMode();
+      initCommandPalette();
+      initMusicPlayer();
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+      document.getElementById('kbd-shortcut').textContent = isMac ? '⌘K' : 'Ctrl+K';
+    });
+
+    function hydrateProfile() {
+      document.title = `${PORTFOLIO_CONFIG.name} — Portfolio`;
+      document.getElementById('brand-text').textContent = PORTFOLIO_CONFIG.brandText;
+      document.getElementById('hero-name').textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById('hero-subtitle').textContent = PORTFOLIO_CONFIG.subtitle;
+      document.getElementById('hero-bio').textContent = PORTFOLIO_CONFIG.bio;
+      document.getElementById('hero-badge').textContent = PORTFOLIO_CONFIG.badgeText;
+      document.getElementById('footer-name').textContent = PORTFOLIO_CONFIG.name;
+
+      // Profile Picture with automatic fallback if image file is not added yet
+      const avatarFrame = document.getElementById('avatar-frame');
+      if (PORTFOLIO_CONFIG.avatarImage) {
+        avatarFrame.innerHTML = `
+          <img
+            src="${PORTFOLIO_CONFIG.avatarImage}"
+            alt="${PORTFOLIO_CONFIG.name}"
+            onerror="this.parentElement.innerHTML = getAvatarFallbackHTML();"
+          />
+        `;
+      } else {
+        avatarFrame.innerHTML = getAvatarFallbackHTML();
+      }
+
+      // Recruiter Banner
+      document.getElementById('recruiter-name').textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById('recruiter-role').textContent = PORTFOLIO_CONFIG.subtitle;
+      document.getElementById('recruiter-gpa').textContent = PORTFOLIO_CONFIG.recruiterHighlight;
+      document.getElementById('recruiter-stack').textContent = PORTFOLIO_CONFIG.techStack.slice(0, 5).join(', ');
+
+      // Social Links
+      document.getElementById('social-github').href = PORTFOLIO_CONFIG.githubUrl;
+      document.getElementById('social-linkedin').href = PORTFOLIO_CONFIG.linkedinUrl;
+      document.getElementById('social-telegram').href = PORTFOLIO_CONFIG.telegramUrl;
+
+      // Tech Stack Pills
+      document.getElementById('tech-stack').innerHTML = PORTFOLIO_CONFIG.techStack
+        .map(tech => `<span class="pill">${tech}</span>`)
+        .join('');
+    }
+
+    function getAvatarFallbackHTML() {
+      return `
+        <div class="avatar-fallback">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2a5 5 0 0 1 5 5v1a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/>
+            <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+          </svg>
+          <span>profile.jpg</span>
+        </div>
+      `;
+    }
+
+    function renderEducation() {
+      const grid = document.getElementById('education-grid');
+      grid.innerHTML = PORTFOLIO_CONFIG.education.map(edu => `
+        <article class="card edu-card ${edu.isCurrent ? 'current' : ''}">
+          <div>
+            <div class="edu-top">
+              <span class="edu-year">${edu.year}</span>
+              <span class="edu-badge">${edu.badge}</span>
+            </div>
+            <h3 class="edu-institution" style="margin-top: 12px;">${edu.institution}</h3>
+            <p class="edu-program">${edu.program}</p>
+          </div>
+          <p class="edu-note">${edu.note}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderCurrentlyDoing() {
+      const grid = document.getElementById('now-grid');
+      grid.innerHTML = PORTFOLIO_CONFIG.currentlyDoing.map(item => `
+        <article class="card now-card">
+          <span class="now-pulse" aria-hidden="true"></span>
+          <div>
+            <div class="now-tag">${item.tag}</div>
+            <h3 class="now-title">${item.title}</h3>
+            <p class="now-desc">${item.description}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = PORTFOLIO_CONFIG.projects.map((p, index) => `
+        <article class="card project-card">
+          <div class="project-banner">
+            <img
+              src="${p.image || ''}"
+              alt="${p.name} preview"
+              onerror="this.parentElement.innerHTML = getProjectFallbackHTML('${p.name.replace(/'/g, "\\'")}', ${index});"
+            />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">${p.name}</h3>
+            <p class="project-desc">${p.description}</p>
+            <div class="project-tags">
+              ${p.tags.map(t => `<span class="tag-sm">${t}</span>`).join('')}
+            </div>
+            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link">
+              <span>View on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function getProjectFallbackHTML(name, index) {
+      const colors = ['#10b981', '#22d3ee', '#a78bfa'];
+      const color = colors[index % colors.length];
+      return `
+        <div class="project-fallback" style="background: linear-gradient(135deg, ${color}1f, rgba(9,9,11,0.95));">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Add screenshot: images/project${index + 1}.jpg</span>
+        </div>
+      `;
+    }
+
+    function renderHobbies() {
+      const grid = document.getElementById('hobbies-grid');
+      grid.innerHTML = PORTFOLIO_CONFIG.hobbies.map((h, index) => `
+        <article class="card hobby-card">
+          <div class="hobby-art">
+            <img
+              src="${h.image || ''}"
+              alt="${h.title}"
+              onerror="this.parentElement.innerHTML = getHobbyFallbackHTML(${index});"
+            />
+          </div>
+          <div class="hobby-body">
+            <h3 class="hobby-title">${h.title}</h3>
+            <p class="hobby-caption">${h.caption}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function getHobbyFallbackHTML(index) {
+      const colors = ['#10b981', '#22d3ee', '#a78bfa'];
+      const color = colors[index % colors.length];
+      return `
+        <div class="hobby-fallback" style="color: ${color};">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Add photo: images/hobby${index + 1}.jpg</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       BUILD TIMELINE & IMPACT SNAPSHOT
+       ========================================================= */
+    function renderTimelineTabs() {
+      const tabsEl = document.getElementById('timeline-tabs');
+      tabsEl.innerHTML = PORTFOLIO_CONFIG.projects.map(p => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${p.id === activeProjectId}"
+          class="tab-btn ${p.id === activeProjectId ? 'active' : ''}"
+          onclick="selectTimelineProject('${p.id}')"
+        >
+          ${p.name}
+        </button>
+      `).join('');
+    }
+
+    function selectTimelineProject(projectId) {
+      activeProjectId = projectId;
+      renderTimelineTabs();
+      renderImpactSnapshot();
+      renderTimelineRail();
+    }
+
+    function renderImpactSnapshot() {
+      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === activeProjectId);
+      if (!project) return;
+
+      document.getElementById('impact-snapshot').innerHTML = `
+        <div>
+          <span class="impact-badge">Project Overview</span>
+          <h3 class="impact-title">${project.name}</h3>
+          <p class="impact-desc">${project.impact.summary}</p>
+          <div class="impact-pills">
+            ${project.impact.highlights.map(h => `<span class="impact-pill">${h}</span>`).join('')}
+          </div>
+        </div>
+        <div class="next-box">
+          <div class="next-box-title">
+            <span style="color: var(--accent);">&gt;_</span> Next Improvements
+          </div>
+          <ul class="next-list">
+            ${project.impact.nextSteps.map(step => `<li>${step}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderTimelineRail() {
+      const rail = document.getElementById('timeline-rail');
+      const allMilestones = [];
+      PORTFOLIO_CONFIG.projects.forEach(p => {
+        p.milestones.forEach(m => {
+          allMilestones.push({ ...m, projectId: p.id, projectName: p.name });
+        });
+      });
+
+      rail.innerHTML = allMilestones.map(m => {
+        const isMatch = m.projectId === activeProjectId;
+        return `
+          <div class="milestone-item ${isMatch ? 'highlighted' : 'dimmed'}">
+            <span class="milestone-dot" aria-hidden="true"></span>
+            <div class="milestone-top">
+              <div class="milestone-title">
+                <span>${m.title}</span>
+                <span class="milestone-project-tag">${m.projectName}</span>
+              </div>
+              <span class="milestone-date">${m.date}</span>
+            </div>
+            <p class="milestone-desc">${m.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       RECRUITER MODE TOGGLE
+       ========================================================= */
+    function initRecruiterMode() {
+      document.getElementById('recruiter-toggle').addEventListener('click', toggleRecruiterMode);
+    }
+
+    function toggleRecruiterMode() {
+      isRecruiterMode = !isRecruiterMode;
+      document.body.classList.toggle('recruiter-mode', isRecruiterMode);
+
+      const btn = document.getElementById('recruiter-toggle');
+      const stateText = document.getElementById('recruiter-state');
+      btn.classList.toggle('recruiter-active', isRecruiterMode);
+      btn.setAttribute('aria-pressed', String(isRecruiterMode));
+      stateText.textContent = isRecruiterMode ? 'On' : 'Off';
+
+      if (isRecruiterMode && musicState.playing) {
+        toggleMusic();
+      }
+      showToast(isRecruiterMode ? 'Recruiter Mode enabled' : 'Recruiter Mode disabled');
+    }
+
+    /* =========================================================
+       COMMAND PALETTE (Ctrl/Cmd + K)
+       ========================================================= */
+    const COMMANDS = [
+      { id: 'hero', label: 'Jump to Profile', hint: 'Top', action: () => scrollToSection('#hero') },
+      { id: 'education', label: 'Jump to Education Journey', hint: 'Section', action: () => scrollToSection('#education') },
+      { id: 'now', label: 'Jump to Currently Doing', hint: 'Section', action: () => scrollToSection('#now') },
+      { id: 'projects', label: 'Jump to Projects', hint: 'Section', action: () => scrollToSection('#projects') },
+      { id: 'timeline', label: 'Jump to Build Timeline', hint: 'Section', action: () => scrollToSection('#timeline') },
+      { id: 'hobbies', label: 'Jump to Hobbies', hint: 'Section', action: () => { if (isRecruiterMode) toggleRecruiterMode(); scrollToSection('#hobbies'); } },
+      { id: 'recruiter', label: 'Toggle Recruiter Mode', hint: 'View', action: () => toggleRecruiterMode() },
+      { id: 'music', label: 'Play / Pause MP3 Player', hint: 'Audio', action: () => toggleMusic() },
+      { id: 'resume', label: 'Download Resume', hint: 'PDF', action: () => triggerResumeDownload() },
+      { id: 'email', label: 'Copy Email to Clipboard', hint: PORTFOLIO_CONFIG.email, action: () => copyEmail() },
+      { id: 'github', label: 'Open GitHub Profile', hint: 'External ↗', action: () => window.open(PORTFOLIO_CONFIG.githubUrl, '_blank', 'noopener') }
+    ];
+
+    let filteredCommands = [...COMMANDS];
+    let selectedCmdIndex = 0;
+
+    function initCommandPalette() {
+      const backdrop = document.getElementById('cmd-backdrop');
+      const input = document.getElementById('cmd-input');
+
+      document.getElementById('cmd-trigger').addEventListener('click', openCommandPalette);
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeCommandPalette();
+      });
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        filteredCommands = COMMANDS.filter(c =>
+          c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
+        );
+        selectedCmdIndex = 0;
+        renderCommandList();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          backdrop.classList.contains('open') ? closeCommandPalette() : openCommandPalette();
+          return;
+        }
+        if (!backdrop.classList.contains('open')) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeCommandPalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (filteredCommands.length) {
+            selectedCmdIndex = (selectedCmdIndex + 1) % filteredCommands.length;
+            renderCommandList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (filteredCommands.length) {
+            selectedCmdIndex = (selectedCmdIndex - 1 + filteredCommands.length) % filteredCommands.length;
+            renderCommandList();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const cmd = filteredCommands[selectedCmdIndex];
+          if (cmd) {
+            closeCommandPalette();
+            cmd.action();
+          }
+        }
+      });
+    }
+
+    function openCommandPalette() {
+      const backdrop = document.getElementById('cmd-backdrop');
+      const input = document.getElementById('cmd-input');
+      filteredCommands = [...COMMANDS];
+      selectedCmdIndex = 0;
+      input.value = '';
+      renderCommandList();
+      backdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('cmd-backdrop').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function renderCommandList() {
+      const list = document.getElementById('cmd-list');
+      if (!filteredCommands.length) {
+        list.innerHTML = `<div class="cmd-item" style="justify-content:center; color:var(--text-muted);">No matching commands</div>`;
+        return;
+      }
+
+      list.innerHTML = filteredCommands.map((cmd, idx) => `
+        <button
+          type="button"
+          role="option"
+          aria-selected="${idx === selectedCmdIndex}"
+          class="cmd-item ${idx === selectedCmdIndex ? 'selected' : ''}"
+          data-idx="${idx}"
+        >
+          <span class="cmd-item-left">${cmd.label}</span>
+          <span class="cmd-item-hint">${cmd.hint}</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.cmd-item[data-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cmd = filteredCommands[Number(btn.dataset.idx)];
+          if (cmd) {
+            closeCommandPalette();
+            cmd.action();
+          }
+        });
+      });
+    }
+
+    function scrollToSection(selector) {
+      const target = document.querySelector(selector);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================
+       COPY EMAIL & RESUME DOWNLOAD
+       ========================================================= */
+    function copyEmail() {
+      const email = PORTFOLIO_CONFIG.email;
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${email}`);
+      } catch (e) {
+        showToast(`Email: ${email}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function triggerResumeDownload() {
+      const log = document.getElementById('terminal-log');
+      log.classList.add('visible');
+      log.textContent = `> Fetching ${PORTFOLIO_CONFIG.resumePath}...`;
+
+      fetch(PORTFOLIO_CONFIG.resumePath, { method: 'HEAD' })
+        .then(res => {
+          if (res.ok) {
+            log.textContent = `> Fetching ${PORTFOLIO_CONFIG.resumePath}... Ready. Starting download.`;
+            const a = document.createElement('a');
+            a.href = PORTFOLIO_CONFIG.resumePath;
+            a.download = PORTFOLIO_CONFIG.resumePath;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Downloading resume.pdf');
+          } else {
+            throw new Error('Not found');
+          }
+        })
+        .catch(() => {
+          log.textContent = `> Tip: Place your "${PORTFOLIO_CONFIG.resumePath}" file in the same folder as index.html to enable direct download.`;
+          showToast('Drop resume.pdf in your folder to enable download');
+        });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    /* =========================================================
+       MINI MP3 PLAYER (Supports real .mp3 file + offline synth fallback)
+       ========================================================= */
+    const FUR_ELISE_NOTES = [
+      [659.25, 0.30], [622.25, 0.30], [659.25, 0.30], [622.25, 0.30], [659.25, 0.30],
+      [493.88, 0.30], [587.33, 0.30], [523.25, 0.30], [440.00, 0.75],
+      [261.63, 0.30], [329.63, 0.30], [440.00, 0.30], [493.88, 0.75],
+      [329.63, 0.30], [415.30, 0.30], [493.88, 0.30], [523.25, 0.75],
+      [329.63, 0.30],
+      [659.25, 0.30], [622.25, 0.30], [659.25, 0.30], [622.25, 0.30], [659.25, 0.30],
+      [493.88, 0.30], [587.33, 0.30], [523.25, 0.30], [440.00, 0.75],
+      [261.63, 0.30], [329.63, 0.30], [440.00, 0.30], [493.88, 0.75],
+      [329.63, 0.30], [523.25, 0.30], [493.88, 0.30], [440.00, 1.00]
+    ];
+    const SYNTH_DURATION = FUR_ELISE_NOTES.reduce((acc, n) => acc + n[1], 0);
+
+    const musicState = {
+      useHtmlAudio: false,
+      audioEl: null,
+      playing: false,
+      audioCtx: null,
+      elapsed: 0,
+      noteIndex: 0,
+      nextNoteTime: 0,
+      rafId: null,
+      lastFrame: 0
+    };
+
+    function initMusicPlayer() {
+      document.getElementById('track-title').textContent = PORTFOLIO_CONFIG.music.title;
+      document.getElementById('track-artist').textContent = PORTFOLIO_CONFIG.music.artist;
+
+      if (PORTFOLIO_CONFIG.music.coverImage) {
+        document.getElementById('album-art').innerHTML = `
+          <img src="${PORTFOLIO_CONFIG.music.coverImage}" alt="Album cover" onerror="this.remove();" />
+        `;
+      }
+
+      const scrubber = document.getElementById('music-scrubber');
+      document.getElementById('play-pause-btn').addEventListener('click', toggleMusic);
+
+      // Check if an MP3 file path is configured
+      if (PORTFOLIO_CONFIG.music.mp3File) {
+        const audio = new Audio(PORTFOLIO_CONFIG.music.mp3File);
+        audio.loop = true;
+        audio.addEventListener('loadedmetadata', () => {
+          musicState.useHtmlAudio = true;
+          musicState.audioEl = audio;
+          scrubber.max = audio.duration.toFixed(1);
+          document.getElementById('time-total').textContent = formatTime(audio.duration);
+        });
+        audio.addEventListener('timeupdate', () => {
+          if (musicState.useHtmlAudio) {
+            scrubber.value = audio.currentTime.toFixed(1);
+            document.getElementById('time-elapsed').textContent = formatTime(audio.currentTime);
+          }
+        });
+        audio.addEventListener('error', () => {
+          // Fallback cleanly to built-in synth if MP3 file isn't present yet
+          setupSynthScrubber();
+        });
+      } else {
+        setupSynthScrubber();
+      }
+
+      scrubber.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (musicState.useHtmlAudio && musicState.audioEl) {
+          musicState.audioEl.currentTime = val;
+        } else {
+          seekSynth(val);
+        }
+      });
+    }
+
+    function setupSynthScrubber() {
+      const scrubber = document.getElementById('music-scrubber');
+      scrubber.max = SYNTH_DURATION.toFixed(1);
+      document.getElementById('time-total').textContent = formatTime(SYNTH_DURATION);
+    }
+
+    function toggleMusic() {
+      const card = document.getElementById('music-card');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+
+      if (!musicState.playing) {
+        musicState.playing = true;
+        card.classList.add('playing');
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+
+        if (musicState.useHtmlAudio && musicState.audioEl) {
+          musicState.audioEl.play();
+        } else {
+          if (!musicState.audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            musicState.audioCtx = new AudioCtx();
+          }
+          if (musicState.audioCtx.state === 'suspended') {
+            musicState.audioCtx.resume();
+          }
+          if (musicState.elapsed >= SYNTH_DURATION - 0.1) {
+            seekSynth(0);
+          }
+          musicState.lastFrame = performance.now();
+          musicState.nextNoteTime = musicState.audioCtx.currentTime + 0.05;
+          synthLoop();
+        }
+      } else {
+        musicState.playing = false;
+        card.classList.remove('playing');
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+
+        if (musicState.useHtmlAudio && musicState.audioEl) {
+          musicState.audioEl.pause();
+        } else {
+          cancelAnimationFrame(musicState.rafId);
+        }
+      }
+    }
+
+    function seekSynth(seconds) {
+      musicState.elapsed = Math.max(0, Math.min(seconds, SYNTH_DURATION));
+      let acc = 0;
+      let idx = 0;
+      for (let i = 0; i < FUR_ELISE_NOTES.length; i++) {
+        if (acc + FUR_ELISE_NOTES[i][1] >= musicState.elapsed) {
+          idx = i;
+          break;
+        }
+        acc += FUR_ELISE_NOTES[i][1];
+      }
+      musicState.noteIndex = idx;
+      if (musicState.audioCtx) {
+        musicState.nextNoteTime = musicState.audioCtx.currentTime + 0.05;
+      }
+      document.getElementById('music-scrubber').value = musicState.elapsed.toFixed(1);
+      document.getElementById('time-elapsed').textContent = formatTime(musicState.elapsed);
+    }
+
+    function playSoftPianoNote(freq, startTime, duration) {
+      const ctx = musicState.audioCtx;
+      if (!ctx) return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.95);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    function synthLoop() {
+      if (!musicState.playing) return;
+
+      const now = performance.now();
+      const dt = (now - musicState.lastFrame) / 1000;
+      musicState.lastFrame = now;
+      musicState.elapsed += dt;
+
+      while (
+        musicState.noteIndex < FUR_ELISE_NOTES.length &&
+        musicState.nextNoteTime < musicState.audioCtx.currentTime + 0.15
+      ) {
+        const [freq, dur] = FUR_ELISE_NOTES[musicState.noteIndex];
+        playSoftPianoNote(freq, musicState.nextNoteTime, dur);
+        musicState.nextNoteTime += dur;
+        musicState.noteIndex++;
+      }
+
+      if (musicState.elapsed >= SYNTH_DURATION) {
+        seekSynth(0);
+      }
+
+      document.getElementById('music-scrubber').value = musicState.elapsed.toFixed(1);
+      document.getElementById('time-elapsed').textContent = formatTime(musicState.elapsed);
+      musicState.rafId = requestAnimationFrame(synthLoop);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+  </script>
+</body>
+</html>
